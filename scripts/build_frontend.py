@@ -172,7 +172,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--api-base",
-        default="https://sureword.vercel.app",
+        default="https://sureword.krishujeniya.workers.dev",
         help="Backend API base URL for GitHub Pages runtime",
     )
     parser.add_argument(
