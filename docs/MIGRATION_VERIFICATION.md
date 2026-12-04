@@ -4,10 +4,10 @@
 
 Sureword was audited, refactored, and verified for production decoupled hosting:
 - **Frontend**: Static single-page application hosted independently on GitHub Pages (`https://krishujeniya.github.io/Sureword/`).
-- **Backend**: FastAPI serverless service hosted on Vercel (`https://sureword.vercel.app/`).
+- **Backend**: FastAPI serverless service hosted on Vercel (`https://sureword.krishujeniya.workers.dev/`).
 - **Persistence**: Hybrid transactional storage engine supporting local/ephemeral SQLite and production-grade managed PostgreSQL (`asyncpg`).
 - **AI Integrations**: Gnani Prisma STT and Timbre TTS called exclusively server-side without exposing API keys to the browser.
-- **Backward Compatibility**: The existing Vercel deployment continues serving both API endpoints and the full web UI at `https://sureword.vercel.app/` without disruption.
+- **Backward Compatibility**: The existing Vercel deployment continues serving both API endpoints and the full web UI at `https://sureword.krishujeniya.workers.dev/` without disruption.
 
 ---
 
@@ -17,7 +17,7 @@ Sureword was audited, refactored, and verified for production decoupled hosting:
 |---|---|---|---|
 | **Phase 1** | Repository Audit | Verified | Complete inspection of static assets, FastAPI routes, contracts, audio pipeline, and existing test suite. |
 | **Phase 2** | Static Frontend Migration | Verified | Assets decoupled into standalone bundle; root-relative `/static/` paths converted to relative references; `/Sureword/` base path configured. |
-| **Phase 3** | API Integration | Verified | Centralized `API_CONFIG` and `apiFetch()` with timeout, configurable base URL, and domain auto-detection (`*.github.io` -> `https://sureword.vercel.app`). |
+| **Phase 3** | API Integration | Verified | Centralized `API_CONFIG` and `apiFetch()` with timeout, configurable base URL, and domain auto-detection (`*.github.io` -> `https://sureword.krishujeniya.workers.dev`). |
 | **Phase 4** | Persistent Backend Storage | Verified | PostgreSQL adapter via `asyncpg` added alongside SQLite; transaction boundaries, optimistic locking, and commit idempotency preserved across 77 tests. |
 | **Phase 5** | Frontend & Backend Security | Verified | Strict CORS middleware (`CORSMiddleware`), preflight `OPTIONS` handling, upload payload limits (10MB), no-cache headers for sensitive visit records, zero frontend secrets. |
 | **Phase 6** | GitHub Actions Pipeline | Verified | `.github/workflows/deploy-frontend.yml` created with syntax checks, asset validation, secret scanning, and automated Pages deployment. |

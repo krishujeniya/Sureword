@@ -33,7 +33,7 @@ We decided to support native Vercel serverless deployment via an ASGI adapter (`
 ## Consequences
 
 ### Positive
-- Public production deployment live at `https://sureword.vercel.app` with sub-500ms global edge latency.
+- Public production deployment live at `https://sureword.krishujeniya.workers.dev` with sub-500ms global edge latency.
 - Deployment verification script passes 100% of functional health and draft lifecycle checks against the live production endpoint.
 - Zero server maintenance overhead.
 

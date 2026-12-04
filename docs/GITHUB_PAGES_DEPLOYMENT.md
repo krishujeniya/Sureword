@@ -2,7 +2,7 @@
 
 Sureword runs as a fully decoupled web application:
 - **Frontend**: Static single-page application hosted on **GitHub Pages** (`https://krishujeniya.github.io/Sureword/`).
-- **Backend**: Serverless FastAPI application with Gnani Prisma and Timbre provider integrations hosted on **Vercel** (`https://sureword.vercel.app/`).
+- **Backend**: Serverless FastAPI application with Gnani Prisma and Timbre provider integrations hosted on **Vercel** (`https://sureword.krishujeniya.workers.dev/`).
 - **Database**: Dual-engine persistence layer supporting local SQLite and managed PostgreSQL (e.g., Neon serverless Postgres).
 
 ---
@@ -19,7 +19,7 @@ Static Asset Requests             Cross-Origin API Requests
        │                                 │
        ▼                                 ▼
 GitHub Pages CDN                 Vercel Serverless Gateway
-(Fast Edge Cache)                (https://sureword.vercel.app)
+(Fast Edge Cache)                (https://sureword.krishujeniya.workers.dev)
                                          │
                                          ├─────────────────────────┐
                                          ▼                         ▼
@@ -61,7 +61,7 @@ The frontend client in `src/sureword/static/app.js` resolves the backend API tar
 3. **Injected Global Configuration**:  
    `window.SUREWORD_CONFIG.apiBaseUrl` set in `index.html`.
 4. **Domain Auto-Detection**:  
-   When hosted on `krishujeniya.github.io` or any `*.github.io` domain, defaults to `"https://sureword.vercel.app"`.
+   When hosted on `krishujeniya.github.io` or any `*.github.io` domain, defaults to `"https://sureword.krishujeniya.workers.dev"`.
 5. **Same-Origin Fallback**:  
    When hosted directly on Vercel or locally via uvicorn, uses `""` (relative paths) so all existing functionality remains intact.
 
@@ -77,7 +77,7 @@ All network operations route through `apiFetch()`, which adds:
 The standalone static distribution is prepared via:
 
 ```bash
-python scripts/build_frontend.py --source src/sureword/static --output dist-static --api-base https://sureword.vercel.app --base-href /Sureword/
+python scripts/build_frontend.py --source src/sureword/static --output dist-static --api-base https://sureword.krishujeniya.workers.dev --base-href /Sureword/
 ```
 
 ### Pre-Deployment Verification

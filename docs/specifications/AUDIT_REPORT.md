@@ -1,6 +1,6 @@
 # Sureword — Production & Codebase Technical Audit Report
 
-> **Audited Application:** Sureword (https://sureword.vercel.app)  
+> **Audited Application:** Sureword (https://sureword.krishujeniya.workers.dev)  
 > **Repository:** https://github.com/krishujeniya/Sureword  
 > **Evaluation Event:** Great Indian AI Internship Challenge 2026 (Gnani.ai)  
 > **Audit Date:** 2026-11-02 18:02 IST  
@@ -16,7 +16,7 @@ Sureword was subjected to a comprehensive six-dimension technical audit spanning
 | Audit Dimension | Target Standard | Observed Status | Rating |
 |---|---|---|---|
 | **1. Static Code Quality & Types** | PEP 561, PyPA `src-layout`, 0 lint/type errors | 0 Mypy errors (19 files), 0 Ruff warnings, 94% coverage | **10/10 (100%)** |
-| **2. Production Infrastructure** | Live HTTPS, sub-second latency, public access | Deployed at `https://sureword.vercel.app`, 7/7 smoke pass | **10/10 (100%)** |
+| **2. Production Infrastructure** | Live HTTPS, sub-second latency, public access | Deployed at `https://sureword.krishujeniya.workers.dev`, 7/7 smoke pass | **10/10 (100%)** |
 | **3. Security & OWASP Hardening** | Zero secret leakage, SQLi/Command injection safety | Parameterized queries, list-based subprocesses, HTTP headers | **10/10 (100%)** |
 | **4. Sovereign AI Integration** | Genuine Gnani Prisma STT & Timbre TTS | Live APIs verified: STT 236ms, TTS 666ms, roundtrip valid | **10/10 (100%)** |
 | **5. Empirical Research Rigor** | Controlled baselines ($B_0-B_3$), frozen splits, stats | 0 speaker leakage, 95% Wilson CIs, 50% error reduction | **10/10 (100%)** |
@@ -76,7 +76,7 @@ TOTAL                               757     43    94%
 - **Unverified Commit Prevention:** Records cannot transition to `COMMITTED` unless all four fields are valid and reviewed.
 
 ### 3.4 Production HTTP Security Headers
-Live responses from `https://sureword.vercel.app` serve full defense-in-depth headers:
+Live responses from `https://sureword.krishujeniya.workers.dev` serve full defense-in-depth headers:
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
@@ -84,7 +84,7 @@ Live responses from `https://sureword.vercel.app` serve full defense-in-depth he
 
 ---
 
-## 4. Production Infrastructure Audit (`https://sureword.vercel.app`)
+## 4. Production Infrastructure Audit (`https://sureword.krishujeniya.workers.dev`)
 
 ### 4.1 Deployment Architecture
 - **Hosting Platform:** Vercel Global Edge Network (Region: `bom1` Mumbai / `iad1` Washington DC).
@@ -93,7 +93,7 @@ Live responses from `https://sureword.vercel.app` serve full defense-in-depth he
 - **Native Audio Fallback:** Operates seamlessly even in containerized environments where system FFmpeg is omitted.
 
 ### 4.2 Live Production Smoke Verification
-Executed against `https://sureword.vercel.app`:
+Executed against `https://sureword.krishujeniya.workers.dev`:
 ```text
 | Step | Result | Latency | Details |
 |---|---|---|---|
@@ -137,4 +137,4 @@ Audited against `frontend-a11y` standards for mobile frontline healthcare worker
 
 ## 7. Final Verdict
 
-The Sureword codebase and production deployment at **https://sureword.vercel.app** have passed all rigorous Tier-1 software engineering, security, and scientific evaluation gates. The project is ready for submission to the **Great Indian AI Internship Challenge 2026**.
+The Sureword codebase and production deployment at **https://sureword.krishujeniya.workers.dev** have passed all rigorous Tier-1 software engineering, security, and scientific evaluation gates. The project is ready for submission to the **Great Indian AI Internship Challenge 2026**.

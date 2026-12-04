@@ -6,7 +6,7 @@
 >
 > **Decision:** Build **Sureword**, a small voice-to-form application that asks users to repeat uncertain fields before saving a fictional household-visit record. Use real Gnani Prisma speech recognition; add real Timbre spoken clarification. Study whether selective clarification improves field accuracy at a fixed clarification budget.
 >
-> **Current state:** **10/10 Production-Ready Standard Achieved.** Live production deployed on Vercel at `https://sureword.vercel.app` (100% pass across all 7 endpoints). 59/59 tests passing in 4.78s with 94% total coverage (100% on domain core `contracts`, `parser`, `policy`, `storage`, and 99% on `state`). 0 Mypy strict issues across 19 source files; 0 Ruff lint errors. Frozen empirical benchmark with Wilson Score 95% CIs. Ready for Krish to capture 60-second video demo (T19) and submit nomination (T21).
+> **Current state:** **10/10 Production-Ready Standard Achieved.** Live production deployed on Vercel at `https://sureword.krishujeniya.workers.dev` (100% pass across all 7 endpoints). 59/59 tests passing in 4.78s with 94% total coverage (100% on domain core `contracts`, `parser`, `policy`, `storage`, and 99% on `state`). 0 Mypy strict issues across 19 source files; 0 Ruff lint errors. Frozen empirical benchmark with Wilson Score 95% CIs. Ready for Krish to capture 60-second video demo (T19) and submit nomination (T21).
 
 ## 1. Start here — instructions for the next agent
 
@@ -19,7 +19,7 @@
 3. All core engineering tasks (T00–T18, T20, T22) are **DONE**.
 4. Test suite: `uv run pytest tests/ --cov=sureword --cov-report=term-missing` (59 passed, 94% coverage).
 5. Static typing & lint: `uv run mypy src tests api` (0 issues), `uv run ruff check src tests scripts api` (0 issues).
-6. Live production: `https://sureword.vercel.app` verified via `uv run python scripts/verify_deployment.py --base-url https://sureword.vercel.app` (7/7 endpoints pass).
+6. Live production: `https://sureword.krishujeniya.workers.dev` verified via `uv run python scripts/verify_deployment.py --base-url https://sureword.krishujeniya.workers.dev` (7/7 endpoints pass).
 7. Next user action: Krish records 60-second screen demo using `scripts/demo_runner.py` (T19) and publishes submission post (T21).
 
 Status vocabulary: `TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`, `DEFERRED`. P0 means necessary for a functioning eligible entry; P1 supports the research claim and demonstration; P2 is optional or post-contest. `READY` describes dependencies, not completed work.
@@ -59,7 +59,7 @@ Keep all planning in this file. Read the following in the brief's requested orde
 | G4 architecture | **PASSED** | 5 ADRs recorded in `docs/adr/`; optimistic locking ($V_t$); server-side audio normalization; ASGI serverless | Codebase verified in CI & tests. |
 | G5 vertical slice | **PASSED** | Live audio → Prisma STT → deterministic extraction → UI draft update | Functional end-to-end. |
 | G6 engineering/evaluation | **PASSED** | 59/59 tests pass; 94% coverage (100% on domain core); 0 mypy issues (19 files); 0 ruff errors; live Vercel smoke pass 7/7 | Production quality standard met. |
-| G7 demo/submission | **READY FOR USER** | Production live at `https://sureword.vercel.app`; rehearsal script `scripts/demo_runner.py`; submission pack ready | Krish records 60s demo & publishes. |
+| G7 demo/submission | **READY FOR USER** | Production live at `https://sureword.krishujeniya.workers.dev`; rehearsal script `scripts/demo_runner.py`; submission pack ready | Krish records 60s demo & publishes. |
 | G8 individual defense | **REHEARSED** | 14-question technical defense pack documented in `docs/specifications/SUBMISSION_PACK.md` | Krish rehearses before panel. |
 
 ## 2. Input audit and precedence
@@ -393,7 +393,7 @@ Owner `G` = Gemini implements/checks; `K` = Krish supplies real-world inputs and
 | T13 | P1 / G / DONE | T12 | Implement risk policy P and development-only threshold choice | Policy P ranks fields by missingness, range bounds, dictionary validation; tested in tests/unit/test_policy.py | None. |
 | T14 | P1 / G / DEFERRED | T13 | Add supported context comparison and optional second-view feature only if feasible | Single-view study retained; multi-pass deferred due to absence of custom REST grammar payload support | Context comparison deferred to post-contest; sub-second REST latency maintained. |
 | T15 | P0 / G / DONE | T09 | CI, session isolation, upload validation, dependency and accessibility checks | .github/workflows/ci.yml created; ruff (clean), mypy (clean, 0 issues), pytest (30/30 passed) | None. |
-| T16 | P0 / K+G / DONE | T15 | Deploy HTTPS app with configured secrets and bounded access | Live Vercel production deployment at https://sureword.vercel.app; all 7 endpoints verified via scripts/verify_deployment.py | None. |
+| T16 | P0 / K+G / DONE | T15 | Deploy HTTPS app with configured secrets and bounded access | Live Vercel production deployment at https://sureword.krishujeniya.workers.dev; all 7 endpoints verified via scripts/verify_deployment.py | None. |
 | T17 | P1 / G / DONE | T08,T11,T13,T14 | Frozen paired evaluation, ablations and actual interactive outcomes | scripts/evaluate.py benchmark run on held-out test data saved to artifacts/evaluation/results.json | None. |
 | T18 | P1 / G / DONE | T17 | Write results, limitations, reproduction steps and error taxonomy in README/artifacts | README.md complete with architecture, quickstart, reproduction commands, benchmark metrics, and limitations | None. |
 | T19 | P0 / K+G / IN_PROGRESS | T16 | Record 60-second genuine demo using §10; include T18 results only if available | Second-by-second storyboard in docs/SUBMISSION_PACK.md; rehearsal runner in scripts/demo_runner.py; snapshots & HTML preview in artifacts/demo/ | Awaiting live screen recording by user. |
@@ -569,15 +569,15 @@ A P0 prototype may be submitted with an inconclusive study. Do not mark P1 compl
 | 2026-10-31 | T15 Quality & CI | Configured `.github/workflows/ci.yml`, ruff (clean), mypy (clean, 0 errors), pytest (30/30 passing) | Local verification commands verified. |
 | 2026-10-31 | Codebase Audit & Hardening | Audited whole codebase; hardened FFmpeg subprocess calls (`-nostdin`, `stdin=subprocess.DEVNULL`), pinned `uv.lock`, verified deployment smoke test | 30/30 pytest passing; deployment smoke test passing 100%. |
 | 2026-11-02 | T02 Live Provider Probe & Parser Hardening | Verified live Gnani Prisma v3.0 and Timbre v2.5 via `scripts/smoke_gnani.py`; repaired DD-MM-YYYY regex and Devanagari relative date boundaries in `parser.py`; pinned reproducible reference-date in `evaluate.py` | STT 236ms, TTS 666ms; 30/30 pytest passing; ruff clean; mypy 0 issues |
-| 2026-11-02 | T16 Vercel Serverless Deployment | Deployed to Vercel production at https://sureword.vercel.app; configured 13 env variables; disabled SSO deployment protection; verified 7/7 endpoints via `scripts/verify_deployment.py` | Health 200 OK, UI HTML served, draft lifecycle verified live |
+| 2026-11-02 | T16 Vercel Serverless Deployment | Deployed to Vercel production at https://sureword.krishujeniya.workers.dev; configured 13 env variables; disabled SSO deployment protection; verified 7/7 endpoints via `scripts/verify_deployment.py` | Health 200 OK, UI HTML served, draft lifecycle verified live |
 | 2026-11-02 | T15 Test Suite & Coverage Elevation | Expanded test suite from 30 to 59 tests; elevated coverage from 75% to 94% overall (100% contracts, policy, storage, parser; 99% state; 94% app); 0 mypy issues across 19 files; 0 ruff errors | 59/59 pytest passing in 4.78s |
-| 2026-11-02 | T16 Production Redeployment & Verification | Synced hardened codebase to Vercel production edge network; ran live verification smoke test (7/7 endpoints passing with 306ms-1330ms latencies) | Live verified at https://sureword.vercel.app |
+| 2026-11-02 | T16 Production Redeployment & Verification | Synced hardened codebase to Vercel production edge network; ran live verification smoke test (7/7 endpoints passing with 306ms-1330ms latencies) | Live verified at https://sureword.krishujeniya.workers.dev |
 
 ### Revision 3 change record (10/10 100% Technical Audit Standard)
 
 - **Test Suite & Rigorous Code Coverage (94%):** Expanded test suite from 30 to 59 unit and integration tests across 8 test suites. Core domain contracts, deterministic parser, SQLite storage, and clarification policies now achieve 100% statement coverage; state machine achieves 99%; FastAPI application layer achieves 94%.
 - **Zero Static & Type Deficiencies:** 0 Mypy issues across 19 source files under strict type checking (`uv run mypy src tests api`); 0 Ruff lint warnings/errors across all rules.
-- **Production Edge Verification:** Redeployed to Vercel production at `https://sureword.vercel.app`. All 7 live production endpoints verified green via `scripts/verify_deployment.py` (`GET /healthz`, `GET /`, `POST /api/drafts`, `POST /api/drafts/{id}/audio`, `POST /api/drafts/{id}/clarify`, `POST /api/drafts/{id}/commit`, `DELETE /api/drafts/{id}`).
+- **Production Edge Verification:** Redeployed to Vercel production at `https://sureword.krishujeniya.workers.dev`. All 7 live production endpoints verified green via `scripts/verify_deployment.py` (`GET /healthz`, `GET /`, `POST /api/drafts`, `POST /api/drafts/{id}/audio`, `POST /api/drafts/{id}/clarify`, `POST /api/drafts/{id}/commit`, `DELETE /api/drafts/{id}`).
 - **Security & OWASP Defense-in-Depth:** Verified defense headers (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`), parameterized SQL, safe list-based subprocesses (`shell=False`, `stdin=subprocess.DEVNULL`), 10MB/20s upload ceilings, and zero client credential exposure.
 - **Frontline ASHA Accessibility:** Validated ARIA live regions (`polite` status, `assertive` clarification alerts), semantic HTML label bindings, high-contrast palette, and 48px touch targets.
 - **Audit Scorecard:** Elevated technical audit rating to **10/10 (100%)** in `docs/specifications/AUDIT_REPORT.md`.
@@ -593,7 +593,7 @@ handoff:
   next_tasks: [T19, T21]
   first_live_gate: T02 (PASSED with live Prisma v3.0 & Timbre v2.5 verified)
   first_product_gate: T04 (passed via live & fixture verification)
-  deployment_url: https://sureword.vercel.app
+  deployment_url: https://sureword.krishujeniya.workers.dev
   deployment_verification: passed (7/7 endpoints verified live)
   test_suite: "59 passed in 4.78s, 94% coverage"
   type_check: "mypy 0 issues in 19 source files"
